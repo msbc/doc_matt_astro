@@ -44,6 +44,7 @@ Inside any text you can write:
 | `kicker` | The small cyan label above the heading |
 | `intro` | One or two sentences under the heading |
 | `image` | Which background photo to use (a name from `js/site-data.js`) |
+| `portrait` | Optional headshot between the heading panel's colored bar and its text: `{"src": "img/me.jpg", "alt": "…", "full": "img/me_full.jpg"}` (`full` is optional: the picture shown in a pop-up when the headshot is clicked). (The text-only `nojs/` pages leave it out.) |
 | `home` | `true` only on `index.html` (gives the big hero) |
 | `sections` | The list of sections, in order. Their numbers (01, 02, …) are added automatically. |
 

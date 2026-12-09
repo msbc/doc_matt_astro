@@ -12,6 +12,7 @@
      "intro": "One or two sentences.",   // text under the heading (optional)
      "image": "rotate",                  // "rotate", or one name from SITE.images
      "home": false,                      // true only on index.html (big hero)
+     "portrait": { "src", "alt", "full" }, // ("full" = bigger picture shown on click) a headshot between the heading panel's bar and its text (optional)
      "sections": [ { "id", "label", "type", "intro", "items" | "paragraphs" } ]
    }
 
@@ -440,6 +441,30 @@
   };
 
   // The framed space photo (or placeholder) at the top of the page.
+  // The headshot. With "full" set, clicking it opens the uncropped picture in a pop-up
+  // (a native <dialog>: Esc, the Close button, or a click anywhere closes it). Without
+  // dialog support the link just opens the picture itself.
+  function portraitLink(p) {
+    var img = el("img", { class: "portrait", src: p.src, alt: p.alt || "" });
+    if (!p.full) return img;
+    var link = el("a", { class: "portrait-link", href: safeUrl(p.full), title: "Click to enlarge" }, [img]);
+    var dialog = null;
+    link.addEventListener("click", function (event) {
+      if (!window.HTMLDialogElement) return; // fall back to following the link
+      event.preventDefault();
+      if (!dialog) {
+        dialog = el("dialog", { class: "lightbox", "aria-label": "Photo" }, [
+          el("img", { src: safeUrl(p.full), alt: p.alt || "" }),
+          el("button", { class: "lightbox-close", type: "button", text: "Close" }),
+        ]);
+        dialog.addEventListener("click", function () { dialog.close(); }); // anywhere, even the backdrop
+        document.body.append(dialog);
+      }
+      dialog.showModal();
+    });
+    return link;
+  }
+
   function viewscreen(page, image) {
     var isHome = !!page.home;
     var screen = el("div", { class: "viewscreen" + (isHome ? " viewscreen--hero" : "") });
@@ -458,11 +483,20 @@
     } else {
       heading = el("h1", { text: page.title });
     }
-    screen.append(el("div", { class: "viewscreen-panel dark-island" }, [
+    var words = [
       page.kicker ? el("p", { class: "kicker", text: page.kicker }) : null,
       heading,
       page.intro ? el("p", null, [inline(page.intro)]) : null,
-    ]));
+    ];
+    if (page.portrait) {
+      // Optional headshot between the panel's colored bar and its text.
+      screen.append(el("div", { class: "viewscreen-panel viewscreen-panel--portrait dark-island" }, [
+        portraitLink(page.portrait),
+        el("div", null, words),
+      ]));
+    } else {
+      screen.append(el("div", { class: "viewscreen-panel dark-island" }, words));
+    }
 
     // Top strip: image credit (rotator.js adds its pause button here too).
     screen.append(el("div", { class: "viewscreen-top" }, [

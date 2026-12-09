@@ -11,6 +11,7 @@ window.PAGE = {
   "kicker": "Sector 01 · Personnel file",
   "intro": "Computational astrophysicist and HPC specialist.",
   "image": "rotate",
+  "portrait": { "src": "img/me.jpg", "full": "img/me_full.jpg", "alt": "Matt Coleman, smiling with arms crossed in front of a large display wall of glowing orange simulation imagery" },
   "sections": [
     {
       "id": "bio",
