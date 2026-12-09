@@ -56,7 +56,7 @@ Every section has `"id"` (a short name for links, like `"case-studies"`), `"labe
 | `text` | Paragraphs | `"paragraphs": ["…", "…"]` |
 | `cards` | Grid of cards | `title`, `text`, `meta` (small label), `href` (makes the card a link), `tags` (list), `before`/`after`/`gain` (speedup readout) |
 | `timeline` | Dated list | `when`, `title`, `where`, `text` |
-| `stats` | Readout tiles | `label`, `value`, `note` |
+| `stats` | Readout tiles | `label`, `value`, `note`, `ci` (`{repo, workflow, branch}`: show that GitHub Actions workflow's latest result live; `value` is the fallback) |
 | `pubs` | Publication list with All/First-author filter | `year`, `authors`, `title`, `venue`, `scix` (bibcode or URL), `arxiv` (e.g. `2501.01234`), `doi`, `url` |
 
 Your name is bolded in author lists automatically. Set the spelling(s) in `js/site-data.js` under `owner.pubNames`. Any paper whose author list *starts* with one of those spellings counts as first-author. List the longest spelling first (`"Coleman, M. S. B."` before `"Coleman, M."`), or only the shorter prefix is bolded.

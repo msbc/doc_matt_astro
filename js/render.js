@@ -46,6 +46,39 @@
     return node;
   }
 
+  // Fill `node` with the result of the latest run of a GitHub Actions workflow. Uses the public,
+  // unauthenticated API (60 requests/hour per visitor), so the answer is cached for 5 minutes.
+  // On any failure the node keeps its fallback text.
+  function showCiStatus(node, ci) {
+    var fallback = node.textContent;
+    var url = "https://api.github.com/repos/" + ci.repo + "/actions/workflows/" + ci.workflow +
+      "/runs?per_page=1" + (ci.branch ? "&branch=" + encodeURIComponent(ci.branch) : "");
+    var key = "ci:" + url;
+
+    function show(run) {
+      if (!run) { node.textContent = fallback; return; }
+      if (run.status !== "completed") node.textContent = "… Checks running";
+      else if (run.conclusion === "success") node.textContent = "✓ Checks passing";
+      else if (run.conclusion === "failure" || run.conclusion === "timed_out") node.textContent = "✗ Checks failing";
+      else node.textContent = fallback;
+    }
+
+    try {
+      var cached = JSON.parse(sessionStorage.getItem(key));
+      if (cached && Date.now() - cached.t < 5 * 60 * 1000) { show(cached.run); return; }
+    } catch (e) {}
+
+    node.textContent = "Checking…";
+    fetch(url, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        var run = (data.workflow_runs || [])[0] || null;
+        try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), run: run && { status: run.status, conclusion: run.conclusion } })); } catch (e) {}
+        show(run);
+      })
+      .catch(function () { show(null); });
+  }
+
   // Only allow ordinary web, email, and relative links (blocks "javascript:" etc.).
   function safeUrl(url) {
     var scheme = /^([a-z][a-z0-9+.-]*):/i.exec(url);
@@ -129,14 +162,18 @@
       return list;
     },
 
-    // "items": [{ "label", "value", "note" }]
+    // "items": [{ "label", "value", "note", "ci" }]
+    // "ci": { "repo", "workflow", "branch" } makes the value live: it shows the result of that
+    // GitHub Actions workflow's latest run. "value" stays as the fallback (no JavaScript, offline).
     stats: function (sec) {
       var list = el("dl", { class: "readouts" });
       (sec.items || []).forEach(function (item) {
+        var value = el("span", { class: "readout-value", text: item.value });
+        if (item.ci) showCiStatus(value, item.ci);
         list.append(el("div", { class: "readout" }, [
           el("dt", { text: item.label }),
           el("dd", null, [
-            el("span", { class: "readout-value", text: item.value }),
+            value,
             item.note ? el("span", { class: "readout-note" }, [inline(item.note)]) : null,
           ]),
         ]));
