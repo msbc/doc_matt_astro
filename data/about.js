@@ -28,6 +28,7 @@ window.PAGE = {
       "label": "Flight Path",
       "type": "timeline",
       "items": [
+        // export:begin path (written by new_CV tools/export_site.py; edits here are overwritten)
         {
           "when": "Present",
           "title": "Performance Tuning Analyst",
@@ -63,7 +64,8 @@ window.PAGE = {
           "title": "B.S., Physics (Summa Cum Laude)",
           "where": "University of California, Santa Cruz",
           "text": "Thesis: *The Evolution of Supernovae Embedded in Stellar Groups*. Adviser: Enrico Ramirez-Ruiz."
-        }
+        },
+        // export:end path
       ]
     },
     {

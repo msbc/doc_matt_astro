@@ -80,6 +80,10 @@ It needs a SciX API token (see the top of `tools/pub_find.py`; yours is in `~/.a
 - **Titles:** simple LaTeX like `$^{56}$Ni` becomes `⁵⁶Ni`. If a title has math the script can't convert, it prints a `Note:` and leaves the `$…$` in; extend `math_to_text` in `tools/pub_find.py` (a hand edit to `publications.js` would be overwritten).
 - `--site FILE` writes to another file; `-f apj` etc. still print citations to the terminal as before.
 
+## Regions written from the private CV repo (`// export:begin` … `// export:end`)
+
+In `data/about.js` (the Flight Path timeline) and `data/computing.js` (Open Source, Teaching Materials), the items between `// export:begin <name>` and `// export:end <name>` are **written by `tools/export_site.py` in the private CV repo** (`make site` there). Edits inside those comments are overwritten; change the wording in that repo's `data/*.yaml` instead. Everything outside the comments, including titles, intros and section labels, is edited here as usual. The same run copies the built CV to `cv/Matt_Coleman_CV.pdf`. Afterward run `python3 tools/build_nojs.py` and commit.
+
 ## Text-only version for visitors without JavaScript (`nojs/`)
 
 The main site is built in the browser, so with JavaScript off a page shows only the header, the nav, and a notice. That notice links to `nojs/<page>.html`, a plain-HTML copy of the page. The only script on those pages is a one-line redirect that sends visitors who *do* have JavaScript on to the full page; add `?text` to a `nojs/` URL (e.g. `nojs/about.html?text`) to stay on the text-only version, which is how you preview it. The main site never needs `nojs/` to work: there is still no build step for it.
