@@ -53,7 +53,9 @@ window.PAGE = {
         },
         {
           "label": "Status",
-          "value": "Under construction"
+          "value": "Unknown",
+          "note": "Latest build: [GitHub Actions](https://github.com/msbc/doc_matt_astro/actions/workflows/pages.yml)",
+          "ci": { "repo": "msbc/doc_matt_astro", "workflow": "pages.yml", "branch": "main" }
         }
       ]
     }
