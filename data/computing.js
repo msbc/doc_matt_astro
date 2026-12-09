@@ -129,9 +129,7 @@ window.PAGE = {
           "title": "Profilers",
           "tags": [
             "Nsight",
-            "VTune",
-            "perf",
-            "HPCToolkit"
+            "VTune"
           ]
         },
         {
@@ -139,8 +137,7 @@ window.PAGE = {
           "tags": [
             "BLAS/LAPACK",
             "FFTW",
-            "HDF5",
-            "PETSc"
+            "HDF5"
           ]
         }
       ]
