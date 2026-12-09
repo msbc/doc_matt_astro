@@ -237,6 +237,61 @@
 .viewscreen--hero .viewscreen-panel { max-width: 46rem; }
 .viewscreen--hero .viewscreen-panel h1 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem); letter-spacing: 0.06em; }
 
+/* Header with a headshot: picture between the panel's colored bar and its text. */
+.viewscreen-panel--portrait {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.viewscreen-panel--portrait > div { min-width: 0; }
+.portrait {
+  flex: none;
+  width: 7.5rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 0.2rem solid var(--panel-1);
+  background: #03050A;
+}
+.portrait-link { flex: none; line-height: 0; cursor: zoom-in; }
+
+/* The enlarged photo (opened by clicking the headshot). */
+.lightbox {
+  max-width: 94vw;
+  max-height: 94vh;
+  padding: 0.5rem;
+  border: 0.25rem solid var(--panel-1);
+  background: #03050A;
+  overflow: visible;
+}
+.lightbox::backdrop { background: rgba(3, 5, 9, 0.85); }
+.lightbox img {
+  display: block;
+  max-width: calc(94vw - 1.5rem);
+  max-height: calc(94vh - 4.5rem);
+  width: auto;
+  height: auto;
+  cursor: zoom-out;
+}
+.lightbox-close {
+  display: block;
+  margin: 0.5rem 0 0 auto;
+  padding: 0.25rem 1rem;
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--panel-1);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+@media (max-width: 30em) {
+  .viewscreen-panel--portrait { gap: 0.75rem; }
+  .portrait { width: 4.5rem; }
+}
+
 .kicker {
   margin: 0;
   max-width: none;   /* a short label, not body text: don't wrap at the reading measure */
