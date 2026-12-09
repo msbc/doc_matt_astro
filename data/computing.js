@@ -229,6 +229,7 @@ window.PAGE = {
       "label": "Open Source",
       "type": "cards",
       "items": [
+        // export:begin open-source (written by new_CV tools/export_site.py; edits here are overwritten)
         {
           "meta": "Contribution",
           "title": "Athena++",
@@ -251,12 +252,34 @@ window.PAGE = {
           "tags": ["Python", "LLMs"]
         },
         {
-          "meta": "Contributor",
+          "meta": "Reviewer",
           "title": "Princeton RC agent kit",
           "href": "https://github.com/PrincetonUniversity/princeton-rc-agent-kit",
           "text": "Project instructions that help AI coding assistants (Claude Code, Codex, Copilot) work well on Princeton Research Computing clusters: Slurm, storage, modules, and Python.",
           "tags": ["Slurm", "AI assistants"]
-        }
+        },
+        {
+          "meta": "Author",
+          "title": "glaux",
+          "href": "https://github.com/PrincetonUniversity/glaux",
+          "text": "A small, repeatable benchmark suite for sizing up a new cluster and comparing compiler and MPI toolchains. It builds Athena++ and AthenaK with each toolchain, runs fixed-work MHD problems on CPUs and GPUs, and reports zone-cycles per second and scaling efficiency. Tested on Princeton Research Computing clusters; built mostly with Claude Code.",
+          "tags": ["Python", "MPI", "GPUs", "Benchmarking"]
+        },
+        {
+          "meta": "Author",
+          "title": "streamline",
+          "href": "https://github.com/PrincetonUniversity/streamline",
+          "text": "A block-structured C++20 hydrodynamics solver, largely inspired by Athena++, with MPI parallelism, HDF5 output, optional Python bindings, CI, and a regression-test harness. Built with heavy AI assistance (ChatGPT); the repository requires human review of every AI-assisted pull request.",
+          "tags": ["C++20", "MPI", "HDF5", "AI-assisted"]
+        },
+        {
+          "meta": "Author",
+          "title": "isoferr",
+          "href": "https://github.com/msbc/isoferr",
+          "text": "A vector-first isometric map editor written in Rust (wgpu and egui): a five-crate workspace with about 30,000 lines, 270 tests, and CI that treats rustfmt and clippy warnings as errors. A personal project, built mostly with Claude Code.",
+          "tags": ["Rust", "wgpu", "egui"]
+        },
+        // export:end open-source
       ]
     },
     {
@@ -265,6 +288,7 @@ window.PAGE = {
       "type": "cards",
       "intro": "Source code and exercises from my workshops, on GitHub.",
       "items": [
+        // export:begin teaching-materials (written by new_CV tools/export_site.py; edits here are overwritten)
         {
           "meta": "Lecture + exercises",
           "title": "Introduction to MPI",
@@ -285,7 +309,8 @@ window.PAGE = {
           "href": "https://github.com/msbc/hello_interoperability",
           "text": "A small project on calling other languages from Python, starting with C++ via pybind11.",
           "tags": ["Python", "C++", "pybind11"]
-        }
+        },
+        // export:end teaching-materials
       ]
     }
   ]
