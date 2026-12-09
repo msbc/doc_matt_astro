@@ -93,12 +93,12 @@ window.PAGE = {
           ]
         },
         {
-          "title": "Finishing this website",
-          "text": "I’m still working on this site, and I hope to add more content soon.",
+          "title": "AI-accelerated code development",
+          "text": "Using AI coding assistants to build scientific software faster, while keeping humans in the loop: reusable reviewer personas, project instructions for working on HPC clusters, and a habit of reviewing everything the model writes.",
           "tags": [
-            "HTML",
-            "CSS",
-            "JavaScript"
+            "AI assistants",
+            "Code review",
+            "HPC"
           ]
         }
       ]
