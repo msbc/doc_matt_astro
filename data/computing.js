@@ -18,33 +18,29 @@ window.PAGE = {
       "type": "text",
       "paragraphs": [
         "Since May 2024 I’ve been a Performance Tuning Analyst at Princeton University, where I work with researchers to profile their codes, find the bottlenecks, and make them faster on our clusters.",
-        "Typical work: profiling CPU and GPU codes, improving parallel scaling, porting to accelerators, and teaching good performance habits.",
-        "The rest of this page is a placeholder for now — I’ll add more content soon."
+        "Typical work: profiling CPU and GPU codes, improving parallel scaling, porting to accelerators, and teaching good performance habits."
       ]
     },
     {
       "id": "at-a-glance",
       "label": "At a Glance",
       "type": "stats",
-      "intro": "Placeholder readouts — swap in real numbers.",
+      "intro": "A few numbers I can stand behind.",
       "items": [
         {
-          "label": "Codes tuned",
-          "value": "00+",
-          "note": "Research groups helped"
+          "label": "Ramses GPU port",
+          "value": "200×",
+          "note": "Speed-up reached at the 2025 Princeton Open Hackathon, where I mentored the team"
         },
         {
-          "label": "Typical speedup",
-          "value": "0×–0×"
-        },
-        {
-          "label": "Core-hours saved",
-          "value": "0.0 M",
-          "note": "Per year, estimated"
+          "label": "Hackathons mentored",
+          "value": "3",
+          "note": "Princeton Open Hackathon, 2024–2026"
         },
         {
           "label": "Workshops taught",
-          "value": "00"
+          "value": "6",
+          "note": "MPI, NumPy, colormaps and keyboards, 2025–2026; some co-taught"
         }
       ]
     },
@@ -56,48 +52,22 @@ window.PAGE = {
         {
           "meta": "Diagnose",
           "title": "Profiling & analysis",
-          "text": "Placeholder: find where time and memory actually go, on CPUs and GPUs."
+          "text": "Find where time and memory actually go in research codes, on CPUs and GPUs, then fix the bottlenecks."
         },
         {
           "meta": "Scale",
           "title": "Parallel scaling",
-          "text": "Placeholder: MPI and threading fixes so codes use more of the machine efficiently."
+          "text": "Improve MPI and OpenMP parallelism so codes use more of the machine efficiently."
         },
         {
           "meta": "Accelerate",
           "title": "GPU porting",
-          "text": "Placeholder: moving hot loops to accelerators and keeping them fed."
+          "text": "Mentor teams as they port codes to GPUs, as with the 2025 Ramses port at the Princeton Open Hackathon, and have ported the radiation-hydrodynamics code *Fornax* to GPUs with OpenMP myself."
         },
         {
           "meta": "Teach",
           "title": "Consulting & training",
           "text": "Workshops and user groups for Princeton researchers, from introductory MPI to colormaps for figures."
-        }
-      ]
-    },
-    {
-      "id": "systems",
-      "label": "Systems",
-      "type": "cards",
-      "intro": "The machines I work on. Placeholder — one card per cluster.",
-      "items": [
-        {
-          "meta": "CPU cluster",
-          "title": "Cluster name",
-          "text": "Placeholder: nodes, cores per node, interconnect.",
-          "tags": [
-            "Slurm",
-            "InfiniBand"
-          ]
-        },
-        {
-          "meta": "GPU cluster",
-          "title": "Cluster name",
-          "text": "Placeholder: GPU model and count.",
-          "tags": [
-            "CUDA",
-            "NVLink"
-          ]
         }
       ]
     },
@@ -139,30 +109,6 @@ window.PAGE = {
             "FFTW",
             "HDF5"
           ]
-        }
-      ]
-    },
-    {
-      "id": "case-studies",
-      "label": "Case Studies",
-      "type": "cards",
-      "intro": "Example numbers — replace with real (shareable) results.",
-      "items": [
-        {
-          "meta": "Hydro code · GPU port",
-          "title": "Placeholder case study",
-          "before": "38 h",
-          "after": "9 h",
-          "gain": "4.2×",
-          "text": "Placeholder: what was slow, what you changed, and why it worked."
-        },
-        {
-          "meta": "MPI scaling",
-          "title": "Another case study",
-          "before": "64 nodes",
-          "after": "512 nodes",
-          "gain": "8× scale",
-          "text": "Placeholder: e.g. fixing a communication bottleneck to unlock strong scaling."
         }
       ]
     },
