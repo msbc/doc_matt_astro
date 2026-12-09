@@ -181,6 +181,12 @@ window.PAGE = {
           "text": "A monthly [Python user group](https://researchcomputing.princeton.edu/learn/user-groups/python) that I run with Mattie Niznik."
         },
         {
+          "when": "2024 – 2026",
+          "title": "Mentor, Princeton Open Hackathon",
+          "where": "Princeton University, with NVIDIA and OpenACC",
+          "text": "Mentoring research teams as they port, accelerate, and optimize scientific codes for GPUs. Previously a participant in 2021 and 2022."
+        },
+        {
           "when": "Oct 20, 2026",
           "title": "Introduction to Parallel Programming with MPI",
           "where": "Fall Break Parallel Programming & GPU Bootcamp, Princeton Research Computing",
@@ -191,6 +197,30 @@ window.PAGE = {
           "title": "How to Make Your Figures Pop: Colormaps",
           "where": "Princeton Research Computing",
           "text": "Workshop co-taught with Carolina Roe-Raymond on choosing colormaps for research figures."
+        },
+        {
+          "when": "Jan 20, 2026",
+          "title": "Click, Clack, Hack! Introduction to Mechanical Keyboards",
+          "where": "Princeton Research Computing with GradFUTURES",
+          "text": "Hands-on workshop on switch types, custom builds, and open-source keyboard firmware (QMK)."
+        },
+        {
+          "when": "Oct 9, 2025",
+          "title": "How to Make Your Figures Pop: Colormaps",
+          "where": "Princeton Research Computing with GradFUTURES",
+          "text": "First run of the colormaps workshop, co-taught with Carolina Roe-Raymond."
+        },
+        {
+          "when": "Sep 25, 2025",
+          "title": "NumPy Done Right: Speed, Efficiency, and Best Practices (Part 2)",
+          "where": "Princeton Research Computing with GradFUTURES",
+          "text": "Writing fast, efficient NumPy code for scientific computing, data analysis, and machine learning."
+        },
+        {
+          "when": "Sep 23, 2025",
+          "title": "Introduction to Numerical Computing in Python with NumPy (Part 1)",
+          "where": "Princeton Research Computing with GradFUTURES",
+          "text": "The NumPy array and how it differs from Python lists, with emphasis on vectorization and broadcasting."
         }
       ]
     },
@@ -203,7 +233,58 @@ window.PAGE = {
           "meta": "Contribution",
           "title": "Athena++",
           "href": "https://github.com/PrincetonUniversity/athena",
-          "text": "Open-source MHD code. I wrote its general equation-of-state module and an exact Riemann solver for general equations of state."
+          "text": "Open-source MHD code. I wrote its general equation-of-state module and an exact Riemann solver for general equations of state.",
+          "tags": ["C++", "MHD", "AMR"]
+        },
+        {
+          "meta": "Author",
+          "title": "helmeos",
+          "href": "https://github.com/msbc/helmeos",
+          "text": "A Python port of Frank Timmes’ Helmholtz equation of state for stellar matter: read the tables and interpolate pressure, energy, and entropy. Installable from PyPI and conda-forge.",
+          "tags": ["Python", "NumPy", "PyPI", "conda-forge"]
+        },
+        {
+          "meta": "Contributor",
+          "title": "llm-personas",
+          "href": "https://github.com/niznik-dev/llm-personas",
+          "text": "Reusable personas and roles for LLM-assisted code review, research critique, and brainstorming, designed to counter sycophancy and make model behavior more predictable.",
+          "tags": ["Python", "LLMs"]
+        },
+        {
+          "meta": "Contributor",
+          "title": "Princeton RC agent kit",
+          "href": "https://github.com/PrincetonUniversity/princeton-rc-agent-kit",
+          "text": "Project instructions that help AI coding assistants (Claude Code, Codex, Copilot) work well on Princeton Research Computing clusters: Slurm, storage, modules, and Python.",
+          "tags": ["Slurm", "AI assistants"]
+        }
+      ]
+    },
+    {
+      "id": "teaching-materials",
+      "label": "Teaching Materials",
+      "type": "cards",
+      "intro": "Source code and exercises from my workshops, on GitHub.",
+      "items": [
+        {
+          "meta": "Lecture + exercises",
+          "title": "Introduction to MPI",
+          "href": "https://github.com/msbc/mpi_lecture",
+          "text": "Slides and hands-on exercises in C and Fortran from the Fall Break Bootcamp. The slides are generated from a single Python spec (Keynote, Beamer, PowerPoint, or LibreOffice), and CI builds and checks every exercise with GCC, Clang, and Intel compilers.",
+          "tags": ["MPI", "C", "Fortran", "CI"]
+        },
+        {
+          "meta": "Examples",
+          "title": "EmbarrassinglyParallel",
+          "href": "https://github.com/msbc/EmbarrassinglyParallel",
+          "text": "Ways to parallelize tasks that need no communication: Slurm job arrays, Python’s multiprocessing (a reusable parmap), and mpi4py across nodes.",
+          "tags": ["Slurm", "Python", "mpi4py"]
+        },
+        {
+          "meta": "Examples",
+          "title": "Hello Interoperability",
+          "href": "https://github.com/msbc/hello_interoperability",
+          "text": "A small project on calling other languages from Python, starting with C++ via pybind11.",
+          "tags": ["Python", "C++", "pybind11"]
         }
       ]
     }

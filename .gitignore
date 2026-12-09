@@ -18,6 +18,9 @@ img/originals/
 *.fit
 *.fz
 
+# reference materials
+references/
+
 # Python
 __pycache__/
 *.py[cod]
