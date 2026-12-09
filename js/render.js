@@ -57,9 +57,9 @@
 
     function show(run) {
       if (!run) { node.textContent = fallback; return; }
-      if (run.status !== "completed") node.textContent = "… Checks running";
-      else if (run.conclusion === "success") node.textContent = "✓ Checks passing";
-      else if (run.conclusion === "failure" || run.conclusion === "timed_out") node.textContent = "✗ Checks failing";
+      if (run.status !== "completed") node.textContent = "Checks running …";
+      else if (run.conclusion === "success") node.textContent = "Checks passing ✓";
+      else if (run.conclusion === "failure" || run.conclusion === "timed_out") node.textContent = "Checks failing ✗";
       else node.textContent = fallback;
     }
 
