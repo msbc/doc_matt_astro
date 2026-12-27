@@ -38,7 +38,7 @@ window.PAGE = {
         },
         {
           "when": "Jan 2023 – May 2024",
-          "title": "Teaching Assistant Professor / Lecturer",
+          "title": "Teaching Assistant Professor",
           "where": "Stevens Institute of Technology",
           "text": "Mentored master’s theses and created content for astrophysics courses."
         },
