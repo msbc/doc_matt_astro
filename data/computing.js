@@ -217,6 +217,13 @@ window.PAGE = {
         },
         {
           "meta": "Author",
+          "title": "streak_herder",
+          "href": "https://princetonuniversity.github.io/streak_herder/",
+          "text": "A TypeScript Chrome extension that monitors saved RT ticket searches, previews tickets and posts confirmed internal comments. Used by colleagues in Research Computing; written in a language new to me, which AI assistance made possible.",
+          "tags": ["TypeScript", "Chrome extension", "AI-assisted"]
+        },
+        {
+          "meta": "Author",
           "title": "isoferr",
           "href": "https://github.com/msbc/isoferr",
           "text": "A vector-first isometric map editor written in Rust (wgpu and egui): a five-crate workspace with about 30,000 lines, 270 tests, and CI that treats rustfmt and clippy warnings as errors. A personal project, built mostly with Claude Code.",
