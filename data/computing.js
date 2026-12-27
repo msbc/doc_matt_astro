@@ -240,6 +240,13 @@ window.PAGE = {
           "tags": ["MPI", "C", "Fortran", "CI"]
         },
         {
+          "meta": "Workshop notebooks",
+          "title": "NumPy Done Right",
+          "href": "https://github.com/msbc/np_workshop",
+          "text": "Jupyter notebooks for an introductory course on NumPy, vectorization, and optimization, with exercises and instructor solutions. Adapted from [Vineet Bansal’s workshop](https://github.com/vineetbansal/np_workshop).",
+          "tags": ["Python", "NumPy", "Jupyter"]
+        },
+        {
           "meta": "Examples",
           "title": "EmbarrassinglyParallel",
           "href": "https://github.com/msbc/EmbarrassinglyParallel",
