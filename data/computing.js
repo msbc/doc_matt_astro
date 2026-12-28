@@ -143,7 +143,7 @@ window.PAGE = {
           "when": "Sep – Nov 2026",
           "title": "PrincetonPy: Python User Group",
           "where": "Princeton Research Computing",
-          "text": "A monthly [Python user group](https://researchcomputing.princeton.edu/learn/user-groups/python) that I run with Mattie Niznik."
+          "text": "A monthly [Python user group](https://researchcomputing.princeton.edu/learn/user-groups/python) that I run with [Mattie Niznik](https://niznik-dev.github.io)."
         },
         {
           "when": "2024 – 2026",
