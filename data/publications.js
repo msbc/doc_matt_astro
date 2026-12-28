@@ -16,7 +16,7 @@
 window.PAGE = {
   "title": "Publications",
   "kicker": "Sector 03 · Archive",
-  "intro": "The complete list is on [SciX](https://scixplorer.org/).",
+  "intro": "The complete list is on [SciX](https://scixplorer.org/public-libraries/GTuDTOy9Qx6mHB1Vk5aquQ).",
   "image": "rotate",
   "sections": [
     {

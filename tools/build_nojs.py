@@ -277,6 +277,8 @@ def build_page(stem, source_html, page, builder):
     out = re.sub(r"[ \t]*<script\b[^>]*>.*?</script>\n", "", out, flags=re.DOTALL)
     out = re.sub(r"[ \t]*<button id=\"theme-toggle\".*?</button>\n", "", out, flags=re.DOTALL)
     out = re.sub(r"<!-- Page text lives in .*?-->\n", "", out, flags=re.DOTALL)
+    # 404.html sets <base href="/">; in nojs/ paths are relative to the folder again.
+    out = re.sub(r"[ \t]*(<!-- This page is served at.*?-->\n\s*)?<base\b[^>]*>\n", "", out)
     out = re.sub(r'\b(href|src)="(css|cv|js|img|data)/', r'\1="../\2/', out)  # we live in nojs/
     new_main = builder.main(stem, page)
     new_footer = builder.footer()

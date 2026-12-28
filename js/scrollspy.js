@@ -37,9 +37,11 @@
   nav.setAttribute("aria-label", "On this page");
   nav.hidden = true;
   var ol = document.createElement("ol");
+  // 404.html has a <base> tag, which would otherwise send "#id" links to the home page.
+  var here = document.querySelector("base") ? location.pathname : "";
   var links = sections.map(function (sec) {
     var a = document.createElement("a");
-    a.href = "#" + sec.id;
+    a.href = here + "#" + sec.id;
     var code = document.createElement("span");
     code.textContent = sec.dataset.code;
     a.append(code, document.createTextNode(sec.dataset.label));
@@ -57,7 +59,7 @@
     codeEl.textContent = "SEC " + sec.dataset.code;
     labelEl.textContent = sec.dataset.label;
     links.forEach(function (a) {
-      if (a.getAttribute("href") === "#" + sec.id) a.setAttribute("aria-current", "location");
+      if (a.getAttribute("href") === here + "#" + sec.id) a.setAttribute("aria-current", "location");
       else a.removeAttribute("aria-current");
     });
   }

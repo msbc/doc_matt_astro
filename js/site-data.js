@@ -29,6 +29,7 @@ window.SITE = {
     links: [
       { label: "Email",  href: "mailto:matthew.s.b.coleman@gmail.com" },
       { label: "GitHub", href: "https://github.com/msbc" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/matt-sb-coleman" },
       { label: "ORCID",  href: "https://orcid.org/0000-0001-5939-5957" },
     ],
   },

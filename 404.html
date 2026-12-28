@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- This page is served at any missing address, however deep, so resolve paths from the site root. -->
+  <base href="/">
   <title>Page not found — Doc. Matt Astro</title>
   <meta name="description" content="This page could not be found.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -35,7 +37,7 @@
 <body>
 <!-- Page text lives in data/404.js (edit that file to change what this page says). -->
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="404.html#main">Skip to content</a>
 
   <div class="frame">
     <!-- LCARS corner block (decoration only) -->
