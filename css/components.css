@@ -105,6 +105,14 @@
     justify-content: center;
   }
   .pill-code { display: none; }
+  /* Mark the current page with an underline here: the side notch cuts into the
+     rounded end cap, so that pill looks out of line with the one below it. */
+  .rail li a[aria-current="page"] {
+    box-shadow: none;
+    text-decoration: underline;
+    text-decoration-thickness: 0.15em;
+    text-underline-offset: 0.25em;
+  }
   /* Each row of pills gets a rounded cap at both ends. */
   .rail li:first-child a { border-radius: 999px 0 0 999px; }
   .rail li:last-child a  { border-radius: 0 999px 999px 0; }
