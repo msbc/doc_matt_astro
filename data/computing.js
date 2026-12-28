@@ -18,7 +18,8 @@ window.PAGE = {
       "type": "text",
       "paragraphs": [
         "Since May 2024 I’ve been a Performance Tuning Analyst at Princeton University, where I work with researchers to profile their codes, find the bottlenecks, and make them faster on our clusters.",
-        "Typical work: profiling CPU and GPU codes, improving parallel scaling, porting to accelerators, and teaching good performance habits."
+        "Typical work: profiling CPU and GPU codes, improving parallel scaling, porting to accelerators, and teaching good performance habits.",
+        "Much of my week is spent in our two-hour help sessions, held four days a week, where researchers bring us problems and we work through them together. A common one is software that will not build on a cluster: we get it compiling from source and keep a small script, so nobody has to figure it out again."
       ]
     },
     {
@@ -68,6 +69,27 @@ window.PAGE = {
           "meta": "Teach",
           "title": "Consulting & training",
           "text": "Workshops and user groups for Princeton researchers, from introductory MPI to colormaps for figures."
+        }
+      ]
+    },
+    {
+      "id": "visualization",
+      "label": "Visualization",
+      "type": "cards",
+      "intro": "Putting research data on CURVE, Princeton’s curved display wall: about 40 feet wide, 12 feet tall, and roughly 83 million pixels.",
+      "items": [
+        {
+          "meta": "Simulation",
+          "title": "Agni–Vayu Shardul",
+          "text": "“Tiger of Fire and Wind”: a virtual wind tunnel, built with Athena++ for this screen, where Mach 3 wind tears through text and the Research Computing logo. One cell per screen pixel, colors sampled from pictures of tigers, and roughly 1,000 CPU-days on Princeton’s Tiger cluster.",
+          "tags": ["Athena++", "Hydrodynamics", "Visualization"]
+        },
+        {
+          "meta": "Astronomy",
+          "title": "Giant sky images",
+          "href": "https://researchcomputing.princeton.edu/services/visualization/lab-spaces/commons",
+          "text": "Helping astronomers get their huge pictures of the sky onto CURVE, the Commons Ultra-Resolution Visualization Environment.",
+          "tags": ["CURVE", "Astronomy"]
         }
       ]
     },

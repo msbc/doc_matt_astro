@@ -19,6 +19,7 @@ window.PAGE = {
       "type": "text",
       "paragraphs": [
         "I’m an astrophysicist by training, and these days I work as the *Performance Tuning Analyst* in Princeton University’s Research Computing department. I help researchers get more out of modern supercomputers by tuning scientific codes and supporting their work on Princeton’s clusters.",
+        "I started using supercomputers as a physics undergraduate, and after two postdocs and a stint as a teaching professor I happily fell into research computing. My favorite parts of being a postdoc were helping others with their research and solving interesting problems with code, and now that is most of my job.",
         "You can learn more about my current work on the [Computing](computing.html) page.",
         "My [research](research.html) background is in computational astrophysics, especially the magnetohydrodynamics of accretion disks and other astrophysical flows. I’ve worked across theoretical astrophysics and numerical simulation, studying topics including cataclysmic variables, compact objects, core-collapse supernovae, and computational methods.",
         "Visit my [research](research.html) page for more details, and my [publications](publications.html) page for a list of my work.",
@@ -40,7 +41,7 @@ window.PAGE = {
           "when": "Jan 2023 – May 2024",
           "title": "Teaching Assistant Professor",
           "where": "Stevens Institute of Technology",
-          "text": "Mentored master’s theses and created content for astrophysics courses."
+          "text": "Mentored a master’s thesis and created content for astrophysics courses."
         },
         {
           "when": "Aug 2020 – Jan 2023",

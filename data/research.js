@@ -68,7 +68,7 @@ window.PAGE = {
         },
         {
           "title": "Analysis",
-          "text": "I still need to put stuff here.",
+          "text": "I mostly run compiled C and C++ simulation codes on clusters, then use Python to analyze the data they produce. My simulations have covered gas swirling around white dwarfs and the explosions of massive stars.",
           "tags": [
             "Python",
             "Numpy",
