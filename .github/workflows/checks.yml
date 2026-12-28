@@ -21,7 +21,7 @@ jobs:
       # Node is used by build_nojs.py (to read the data/*.js files) and by the ESLint/html-validate checks.
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
 
       # Installs the Python and the locked ruff/numpy/pillow from pyproject.toml + uv.lock.
       - uses: astral-sh/setup-uv@v10.4.2  # no floating "v10" tag exists
