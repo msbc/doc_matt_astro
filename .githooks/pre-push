@@ -1,9 +1,14 @@
 #!/bin/sh
-# Pre-push hook: run the same lint/style checks as CI (.github/workflows/checks.yml),
+# Pre-push hook, part 1: run the same lint/style checks as CI (.github/workflows/checks.yml),
 # so a failing push is caught here instead of on GitHub.
 #
 #   1. build the git-ignored nojs/ pages   (tools/build_nojs.py)
 #   2. run every check                     (tools/check.py: ruff, nojs, eslint, html-validate)
+#
+# Part 2: publish the CV.  cv/Matt_Coleman_CV.pdf is not tracked by git; it lives
+# in the "cv" GitHub release, and the deploy workflow downloads it from there.
+# If the local copy differs from the release's, it is uploaded.  Pushing main
+# then deploys it; with nothing to push, the deploy workflow is started instead.
 #
 # Skip it for one push with:  git push --no-verify
 # Enable it once per clone with:  git config core.hooksPath .githooks
@@ -11,6 +16,10 @@
 # Note: this checks your working tree, not just the commits being pushed.
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# Git lists the refs being pushed on stdin (nothing if all is up to date).
+# Read it now, before any command below can consume it.
+refs=$(cat)
 
 if command -v uv >/dev/null 2>&1; then
   # Same locked ruff/numpy/pillow that CI installs. A different active venv would only make uv warn.
@@ -30,3 +39,30 @@ $run tools/check.py || {
   echo "pre-push: checks failed; push aborted." >&2
   exit 1
 }
+
+# --- CV ----------------------------------------------------------------------
+cv=cv/Matt_Coleman_CV.pdf
+[ -f "$cv" ] || exit 0
+
+# Only when pushing main, or when there is nothing to push.
+if [ -n "$refs" ] && ! printf '%s\n' "$refs" | grep -q ' refs/heads/main '; then
+  exit 0
+fi
+
+fail() {
+  echo "pre-push: $1; push aborted (git push --no-verify skips the hook)." >&2
+  exit 1
+}
+command -v gh >/dev/null 2>&1 || fail "gh not found, cannot check the CV"
+remote_sum=$(gh release view cv --json assets \
+  --jq '.assets[] | select(.name == "Matt_Coleman_CV.pdf") | .digest') ||
+  fail "could not read the cv release"
+local_sum="sha256:$(shasum -a 256 "$cv" | cut -d ' ' -f 1)"
+[ "$local_sum" = "$remote_sum" ] && exit 0
+
+echo "pre-push: uploading the new CV"
+gh release upload cv "$cv" --clobber || fail "CV upload failed"
+if [ -z "$refs" ]; then
+  # No push will happen, so nothing else would deploy it.
+  gh workflow run pages.yml || fail "could not start the deploy workflow"
+fi

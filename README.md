@@ -20,7 +20,7 @@ css/tokens.css        ← every color, font, and size (light + dark themes)
 css/*.css             ← layout and component styles
 js/*.js               ← the code that builds pages from the data/ files (no need to touch for text edits)
 img/tier1, tier2, …   ← background photos: the resized _2powNN.jpg files are committed; masters (img/originals/, *_native.jpg) are git-ignored
-cv/Matt_Coleman_CV.pdf ← put your CV here (the "CV" button links to it)
+cv/Matt_Coleman_CV.pdf ← put your CV here (the "CV" button links to it; not in git, see "The CV")
 ```
 
 ## Edit the text on a page
@@ -83,7 +83,18 @@ It needs a SciX API token (see the top of `tools/pub_find.py`; yours is in `~/.a
 
 ## Regions written from the private CV repo (`// export:begin` … `// export:end`)
 
-In `data/about.js` (the Flight Path timeline) and `data/computing.js` (Open Source, Teaching Materials), the items between `// export:begin <name>` and `// export:end <name>` are **written by `tools/export_site.py` in the private CV repo** (`make site` there). Edits inside those comments are overwritten; change the wording in that repo's `data/*.yaml` instead. Everything outside the comments, including titles, intros and section labels, is edited here as usual. The same run copies the built CV to `cv/Matt_Coleman_CV.pdf`. Afterward run `python3 tools/build_nojs.py` and commit.
+In `data/about.js` (the Flight Path timeline) and `data/computing.js` (Open Source, Teaching Materials), the items between `// export:begin <name>` and `// export:end <name>` are **written by `tools/export_site.py` in the private CV repo** (`make site` there). Edits inside those comments are overwritten; change the wording in that repo's `data/*.yaml` instead. Everything outside the comments, including titles, intros and section labels, is edited here as usual. The same run copies the built CV to `cv/Matt_Coleman_CV.pdf`. Afterward run `python3 tools/build_nojs.py`, commit, and push.
+
+## The CV
+
+`cv/Matt_Coleman_CV.pdf` is not tracked by git. It is kept as an asset of the `cv` GitHub release, and the deploy workflow downloads it into `cv/` before publishing. To update it, replace the local file and run `git push`: the pre-push hook uploads it if it changed and, if there are no commits to push, starts the deploy workflow. (The hook needs `gh`, logged in, and `git config core.hooksPath .githooks`.) By hand:
+
+```sh
+gh release upload cv cv/Matt_Coleman_CV.pdf --clobber
+gh workflow run pages.yml
+```
+
+A fresh clone has no CV; get it with `gh release download cv --dir cv`.
 
 ## Text-only version for visitors without JavaScript (`nojs/`)
 

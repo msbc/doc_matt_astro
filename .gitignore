@@ -20,6 +20,9 @@ img/tier1/Galactic-Center_50-Cropped_2pow1[23].jpg
 *.fit
 *.fz
 
+# The CV is kept in the "cv" GitHub release, not in git (see .githooks/pre-push).
+cv/*.pdf
+
 # reference materials
 references/
 
