@@ -153,9 +153,18 @@ main {
 
   .masthead { padding: 0.5rem 0; }
 
-  /* Pills wrap into rows instead of a column. */
-  .rail ul { flex-direction: row; flex-wrap: wrap; }
+  /* Pills sit in a row instead of a column. */
+  .rail ul { flex-direction: row; }
   .rail li { flex: 1 1 auto; }
 
   main, .site-footer { padding-left: 0; }
+}
+
+/* Narrow phones: a fixed three pills per row. Free wrapping would leave CSS unable
+   to tell where a row ends, and so which pills to round (see components.css). */
+@media (max-width: 36em) {
+  .rail ul {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+  }
 }

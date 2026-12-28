@@ -105,8 +105,23 @@
     justify-content: center;
   }
   .pill-code { display: none; }
+  /* Each row of pills gets a rounded cap at both ends. */
   .rail li:first-child a { border-radius: 999px 0 0 999px; }
   .rail li:last-child a  { border-radius: 0 999px 999px 0; }
+}
+
+/* Narrow phones: rows of three (see layout.css), so every third pill ends a row.
+   Set corner by corner, so a pill alone on the last row gets both caps. */
+@media (max-width: 36em) {
+  .rail a { padding-inline: 0.25rem; }   /* three across must fit a 320px screen */
+  .rail li:nth-child(3n+1) a {
+    border-top-left-radius: 999px;
+    border-bottom-left-radius: 999px;
+  }
+  .rail li:nth-child(3n) a {
+    border-top-right-radius: 999px;
+    border-bottom-right-radius: 999px;
+  }
 }
 
 /* ---------- Theme toggle (a control-panel switch with an LED) ---------- */
