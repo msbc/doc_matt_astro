@@ -469,6 +469,51 @@
       psf: { preset: "jwst", rotation: 0 },
       weight: 1,   // tier2
     },
+    "Carina-Nebula-Complex_100-Cropped": {
+      src: "img/tier1/Carina-Nebula-Complex_100-Cropped",
+      ladder: [[8, 307], [9, 613], [10, 1226], [11, 2453], [12, 4905]],
+      alt: "Gum 31, a bubble in the Carina Nebula Complex",
+      title: "Carina Nebula Complex",
+      credit: "NASA, STScI, Caltech/IPAC. Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+      license: "",
+      sourceUrl: "https://science.nasa.gov/asset/roman/carina-nebula-complex/",
+      object: "carina",
+      psf: { preset: "roman", rotation: 0 },
+      weight: 2,   // tier1
+    },
+    "Fornax-A_100-Cropped": {
+      src: "img/tier1/Fornax-A_100-Cropped",
+      ladder: [[8, 224], [9, 447], [10, 895], [11, 1790], [12, 3579]],
+      alt: "Galaxy Fornax A with its spiral neighbor NGC 1317",
+      title: "Fornax A",
+      credit: "NASA, STScI, Caltech/IPAC. Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+      license: "",
+      sourceUrl: "https://science.nasa.gov/asset/roman/fornax-a/",
+      psf: { preset: "roman", rotation: 90 },
+      weight: 2,   // tier1
+    },
+    "Galactic-Center_50-Cropped": {
+      src: "img/tier1/Galactic-Center_50-Cropped",
+      ladder: [[8, 339], [9, 679], [10, 1358], [11, 2715]],
+      alt: "Star fields and dust lanes at the center of the Milky Way",
+      title: "Galactic Center",
+      credit: "NASA, STScI, Caltech/IPAC. Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+      license: "",
+      sourceUrl: "https://science.nasa.gov/asset/roman/galactic-center/",
+      psf: { preset: "roman", rotation: 0 },
+      weight: 2,   // tier1
+    },
+    "Orion-Nebula_50-Cropped": {
+      src: "img/tier1/Orion-Nebula_50-Cropped",
+      ladder: [[8, 202], [9, 404], [10, 807], [11, 1614], [12, 3228]],
+      alt: "Orion Nebula, seen by the Roman Space Telescope",
+      title: "Orion Nebula",
+      credit: "NASA, STScI, Caltech/IPAC. Image Processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+      license: "",
+      sourceUrl: "https://science.nasa.gov/asset/roman/orion-nebula/",
+      psf: { preset: "roman", rotation: 90 },
+      weight: 2,   // tier1
+    },
   };
 
   // Fold `weight` into the rotation list, then drop it from the entries.

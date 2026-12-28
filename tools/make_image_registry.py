@@ -33,7 +33,7 @@ TAGS = ["Credit", "Source", "UsageTerms", "License", "Title", "Headline", "Objec
 
 # Photos of the same target share an `object`, so showing one holds the others back.
 OBJECTS = {
-    "carina": ["weic2205a", "weic2205b", "carinanebula3"],
+    "carina": ["weic2205a", "weic2205b", "carinanebula3", "Carina-Nebula-Complex_100-Cropped"],
     "pillars": ["weic2216b", "pillarsofcreation_composite"],
     "cats-head": ["weic2622b", "weic2622d", "weic2622e"],
     "cas-a": ["weic2330e", "weic2330f"],
@@ -45,10 +45,47 @@ OBJECT_OF = {stem: obj for obj, stems in OBJECTS.items() for stem in stems}
 # Hand-researched metadata for photos whose embedded metadata is missing or cut off
 # (Flickr downloads, for instance). Anything listed here wins over what exiftool finds, so
 # re-running this script with --force keeps it. Keys are the file stem; allowed fields:
-#   title, alt, credit, license, sourceUrl, psf (preset name), weight, note (comment shown
-#   after the credit in images.js).
+#   title, alt, credit, license, sourceUrl, psf (preset name), rotation (of the psf, degrees),
+#   weight, note (comment shown after the credit in images.js), max_n (largest rung for this
+#   photo, in place of --max-n).
 # An entry with a credit gets the tier's default weight unless it sets `weight` itself.
 OVERRIDES = {
+    # Roman Space Telescope (released 7 Dec 2026). Credits from each NASA page; the pages state no license.
+    "Orion-Nebula_50-Cropped": {
+        "title": "Orion Nebula",
+        "alt": "Orion Nebula, seen by the Roman Space Telescope",
+        "credit": "NASA, STScI, Caltech/IPAC. Image Processing: "
+        "Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+        "sourceUrl": "https://science.nasa.gov/asset/roman/orion-nebula/",
+        "psf": "roman",
+        "rotation": 90,
+    },
+    "Galactic-Center_50-Cropped": {
+        "title": "Galactic Center",
+        "alt": "Star fields and dust lanes at the center of the Milky Way",
+        "credit": "NASA, STScI, Caltech/IPAC. Image Processing: "
+        "Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+        "sourceUrl": "https://science.nasa.gov/asset/roman/galactic-center/",
+        "max_n": 11,  # the star field compresses poorly: 2pow12 is 24 MB
+        "psf": "roman",
+    },
+    "Fornax-A_100-Cropped": {
+        "title": "Fornax A",
+        "alt": "Galaxy Fornax A with its spiral neighbor NGC 1317",
+        "credit": "NASA, STScI, Caltech/IPAC. Image Processing: "
+        "Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+        "sourceUrl": "https://science.nasa.gov/asset/roman/fornax-a/",
+        "psf": "roman",
+        "rotation": 90,
+    },
+    "Carina-Nebula-Complex_100-Cropped": {
+        "title": "Carina Nebula Complex",
+        "alt": "Gum 31, a bubble in the Carina Nebula Complex",
+        "credit": "NASA, STScI, Caltech/IPAC. Image Processing: "
+        "Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+        "sourceUrl": "https://science.nasa.gov/asset/roman/carina-nebula-complex/",
+        "psf": "roman",
+    },
     # NASA Hubble on Flickr, "Southern Pinwheel" (M83); not found on esahubble.org.
     "50330680253-458032d203-o": {
         "title": "Southern Pinwheel",
@@ -232,9 +269,10 @@ def build(tier_dirs, max_n, weights):
                 by_stem.setdefault(m["stem"], []).append((int(m["n"]), p))
         meta = exif([tier / f"{stem}_native.jpg" for stem in by_stem if (tier / f"{stem}_native.jpg").exists()])
         for stem, rungs in sorted(by_stem.items()):
+            cap = OVERRIDES.get(stem, {}).get("max_n", max_n)
             md = meta.get(tier / f"{stem}_native.jpg", {})
             ladder = []
-            for n, p in sorted(rungs):
+            for n, p in sorted(r for r in rungs if r[0] <= cap):
                 with Image.open(p) as im:
                     ladder.append([n, im.width])
             credit = credit_for_site(md)
@@ -250,6 +288,7 @@ def build(tier_dirs, max_n, weights):
                 "sourceUrl": source_url(stem, md),
                 "object": OBJECT_OF.get(stem, ""),
                 "psf": psf_preset(stem, md),
+                "rotation": 0,
                 "trimmed": credit_truncated(md),
                 "note": "",
                 "tier": tier.name,
@@ -308,7 +347,7 @@ def render(entries):
         out.append(f"      sourceUrl: {js_string(e['sourceUrl'])},")
         if e["object"]:
             out.append(f"      object: {js_string(e['object'])},")
-        out.append(f"      psf: {{ preset: {js_string(e['psf'])}, rotation: 0 }},")
+        out.append(f"      psf: {{ preset: {js_string(e['psf'])}, rotation: {e['rotation']} }},")
         out.append(f"      weight: {e['weight']},   // {e['tier']}")
         out.append("    },")
     out.append("  };")

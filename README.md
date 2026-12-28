@@ -152,7 +152,7 @@ This is the only naming scheme `js/render.js` loads. An entry needs `src` (the p
 ### Match the star to the photo
 
 The "." in **Doc. Matt Astro** is drawn as the point-spread function of the telescope that took the page's photo. Each image entry has `psf: { preset, rotation }`:
-- **`preset`** is `jwst` (6 spikes plus 2 faint ones), `hst` (4 spikes), `rubin` (4 thin spikes), or `none`.
+- **`preset`** is `jwst` (6 spikes plus 2 faint ones), `hst` (4 spikes), `rubin` (4 thin spikes), `roman` (12 spikes), or `none`.
 - **`rotation`** is in degrees. Turn it until the logo's spikes line up with the spikes on bright stars in the photo.
 
 You can fine-tune spike lengths and widths under `psfPresets` in the same file.

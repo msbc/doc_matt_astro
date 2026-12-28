@@ -8,6 +8,8 @@
 # ---------------------------------------------------------------------
 img/originals/
 *_native.jpg
+# Sizes too big to serve (see max_n in tools/make_image_registry.py).
+img/tier1/Galactic-Center_50-Cropped_2pow1[23].jpg
 
 # Huge raw/editing formats, wherever they end up
 *.tif

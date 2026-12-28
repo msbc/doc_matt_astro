@@ -152,6 +152,24 @@ window.SITE = {
         { angle: 270, length: 48, width: 1.5, opacity: 1 },
       ],
     },
+    // Roman: 12 thin spikes; angles measured from stars in the Carina mosaic.
+    roman: {
+      core: 5.5, halo: 16, hex: false,
+      spikes: [
+        { angle:  18, length: 49, width: 0.9, opacity: 0.95 },
+        { angle:  43, length: 49, width: 0.9, opacity: 0.95 },
+        { angle:  77, length: 49, width: 0.9, opacity: 0.95 },
+        { angle: 103, length: 49, width: 0.9, opacity: 0.95 },
+        { angle: 137, length: 49, width: 0.9, opacity: 0.95 },
+        { angle: 162, length: 49, width: 0.9, opacity: 0.95 },
+        { angle: 198, length: 49, width: 0.9, opacity: 0.95 },
+        { angle: 223, length: 49, width: 0.9, opacity: 0.95 },
+        { angle: 257, length: 49, width: 0.9, opacity: 0.95 },
+        { angle: 283, length: 49, width: 0.9, opacity: 0.95 },
+        { angle: 317, length: 49, width: 0.9, opacity: 0.95 },
+        { angle: 342, length: 49, width: 0.9, opacity: 0.95 },
+      ],
+    },
     // Rubin: also a 4-spike cross from its spider vanes; thinner and longer.
     rubin: {
       core: 5.5, halo: 17, hex: false,
