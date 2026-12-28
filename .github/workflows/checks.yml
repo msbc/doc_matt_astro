@@ -16,15 +16,15 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Node is used by build_nojs.py (to read the data/*.js files) and by the ESLint/html-validate checks.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
 
       # Installs the Python and the locked ruff/numpy/pillow from pyproject.toml + uv.lock.
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10.4.2  # no floating "v10" tag exists
 
       # nojs/ is git-ignored, so generate it first; the checks then validate the pages and
       # confirm the generator still runs cleanly.
